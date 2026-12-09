@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ІС Залізничних перевезень — Варіант №9</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f9; }
+        h1 { color: #1b4f72; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+    </style>
+</head>
+<body>
+    <h1>УкрЗалізниця — Система управління рейсами (Кечма Максим, 42 ПЗ)</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Потяг</th>
+                <th>Відправлення</th>
+                <th>Прибуття</th>
+                <th>Ціна квитка</th>
+            </tr>
+        </thead>
+        <tbody id="routes-body"></tbody>
+    </table>
+    <script>
+        async function loadRoutes() {
+            const res = await fetch('/api/routes');
+            const data = await res.json();
+            document.getElementById('routes-body').innerHTML = data.map(r => `
+                <tr>
+                    <td>${r.id}</td>
+                    <td>${r.trainNumber}</td>
+                    <td>${r.departureStation}</td>
+                    <td>${r.arrivalStation}</td>
+                    <td>${r.ticketPrice} грн</td>
+                </tr>
+            `).join('');
+        }
+        window.onload = loadRoutes;
+    </script>
+</body>
+</html>
